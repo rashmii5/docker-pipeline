@@ -21,12 +21,13 @@ pipeline {
             }
         }
 
-        stage('Build & Tag Docker Image') {
-            steps {
-                echo "Building Docker image..."
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
-            }
-        }
+        stage('Push Image to Registry') {
+    steps {
+        echo 'Pushing versioned and latest tags...'
+        bat '"C:\\Users\\nayak\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+        bat '"C:\\Users\\nayak\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push ${REGISTRY}/${IMAGE_NAME}:latest'
+    }
+}
 
         stage('Push Image to Registry') {
             steps {
